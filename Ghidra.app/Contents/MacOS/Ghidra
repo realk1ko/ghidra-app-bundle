@@ -1,0 +1,20 @@
+#!/bin/bash
+
+CONTENTS="$(cd "$(dirname "$0")/.." && pwd)"
+
+export CFProcessPath="$CONTENTS/MacOS/$(basename "$0")"
+
+GHIDRA_DIR="$(readlink -f /opt/homebrew/opt/ghidra/libexec)"
+JAVA_HOME="${JAVA_HOME:-$(sed -n 's/.*JAVA_HOME:-\([^}]*\)}.*/\1/p' /opt/homebrew/opt/ghidra/bin/ghidraRun)}"
+
+# patch Ghidra when the patched class is missing or older than Docking.jar
+DOCKING_JAR="$GHIDRA_DIR/Ghidra/Framework/Docking/lib/Docking.jar"
+PATCH_DIR="$GHIDRA_DIR/Ghidra/patch"
+PATCH_CLASS="$PATCH_DIR/ghidra/docking/util/LookAndFeelUtils.class"
+
+if [ ! "$PATCH_CLASS" -nt "$DOCKING_JAR" ]; then
+  "$JAVA_HOME/bin/java" "$CONTENTS/Resources/NoDockIcon.java" "$DOCKING_JAR" "$PATCH_DIR" \
+    || echo "Patching LookAndFeelUtils.class failed. Starting Ghidra unpatched." >&2
+fi
+
+exec /opt/homebrew/opt/ghidra/bin/ghidraRun "$@"
