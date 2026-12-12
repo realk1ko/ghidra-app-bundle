@@ -1,3 +1,5 @@
+![Icon](icon-preview.png)
+
 # Ghidra App Bundle
 
 [![License](https://img.shields.io/github/license/realk1ko/ghidra-app-bundle.svg)](https://github.com/realk1ko/ghidra-app-bundle/blob/master/LICENSE)

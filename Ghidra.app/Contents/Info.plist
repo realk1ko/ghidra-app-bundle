@@ -12,6 +12,8 @@
     <string>Ghidra</string>
     <key>CFBundleIconFile</key>
     <string>Ghidra.icns</string>
+    <key>CFBundleIconName</key>
+    <string>Ghidra</string>
     <key>LSMinimumSystemVersion</key>
     <string>11.0</string>
     <key>NSHighResolutionCapable</key>
