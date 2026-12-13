@@ -46,5 +46,8 @@ icon consistently:
 - The launcher reads the JDK path from Homebrew's `ghidraRun` wrapper unless
   `JAVA_HOME` is already set.
 - Child processes inherit `CFProcessPath` and also identify as `Ghidra.app`.
-- `Ghidra.icns` was generated from the `GhidraIcon*.png` files Ghidra ships in
-`Gui.jar`.
+- The icon source is the layered Icon Composer file `Ghidra.icon`, whose dragon
+  layer is based on the official Ghidra logo. `build-icon.sh` compiles it into
+  `Resources/Assets.car` (requires Xcode 26+), which macOS 26 uses via
+  `CFBundleIconName`. `Ghidra.icns` is the fallback for older systems and is
+  rendered from the same dragon layer.
